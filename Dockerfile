@@ -1,5 +1,5 @@
 # Build the React app.
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY server/package.json server/
@@ -10,7 +10,7 @@ COPY client client
 RUN npm run build --workspace client
 
 # Run Express, which serves the API and the built files.
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
