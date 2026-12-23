@@ -1,0 +1,86 @@
+/* Small additions on top of the U.S. Web Design System. Colors are USWDS tokens. */
+:root {
+  --ink: #1b1b1b;
+  --navy: #0b4778;       /* primary-darker family */
+  --line: #a9aeb1;       /* base-light */
+  --line-strong: #71767a;
+  --draft: #936f38;
+  --draft-bg: #fef0c8;   /* warning-lighter family */
+}
+
+body { margin: 0; }
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+/* Headings take focus only from code, to announce a new page. They are not controls, so no ring. */
+main:focus, :is(h1, h2)[tabindex="-1"]:focus { outline: 0 !important; }
+
+.demo-banner { background: var(--draft-bg); border-bottom: 1px solid var(--draft); }
+.demo-banner p { margin: 0; padding: 0.5rem 0; font-size: 0.93rem; line-height: 1.4; }
+
+.site-header { border-bottom: 4px solid var(--navy); }
+.site-header__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.site-header__name { font-family: Merriweather Web, Georgia, serif; font-weight: 700; font-size: 1.25rem; margin-right: auto; }
+.site-header__name a { color: var(--ink); text-decoration: none; }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.site-header li a { display: inline-block; padding: 0.5rem 0; color: var(--ink); text-decoration: none; }
+.site-header li a:hover { color: #005ea2; text-decoration: underline; }
+.site-header li a[aria-current] { font-weight: 700; box-shadow: inset 0 -3px #005ea2; }
+.site-header__user { display: flex; align-items: center; gap: 1rem; }
+
+.site-footer { background: #f0f0f0; margin-top: 4rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); border: 1px solid var(--line); margin: 1.5rem 0; padding: 0; }
+.stats div { padding: 1rem 1.25rem; border-left: 1px solid var(--line); margin-left: -1px; }
+.stats dt { font-size: 0.93rem; }
+.stats dd { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0 1.25rem; align-items: flex-end; margin-bottom: 1.5rem; }
+.filters .usa-form-group { margin-top: 0; flex: 1 1 10rem; }
+.filters .usa-label { margin-top: 0; }
+
+.table-wrap { overflow-x: auto; }
+.table-wrap:focus-visible { outline: 0.25rem solid #2491ff; }
+.table-wrap .usa-table { width: 100%; margin: 0; }
+.table-wrap td, .table-wrap th { vertical-align: top; }
+
+.facts { display: grid; grid-template-columns: minmax(6rem, 2fr) 3fr; margin: 0; }
+.facts dt, .facts dd { margin: 0; padding: 0.6rem 0; border-top: 1px solid #dfe1e2; }
+.facts dt { font-weight: 700; padding-right: 1rem; }
+.facts dd { overflow-wrap: anywhere; }
+.prewrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.case-layout { display: grid; gap: 2.5rem; }
+@media (min-width: 64em) { .case-layout { grid-template-columns: minmax(0, 1fr) 21rem; } }
+.case-layout h2 { margin-top: 2.5rem; }
+.case-layout > * > section:first-child h2 { margin-top: 0; }
+
+.panel { border: 1px solid var(--line); padding: 1.25rem; }
+.panel--draft { border: 2px dashed var(--draft); }
+.panel > :first-child { margin-top: 0; }
+.panel .usa-label:first-of-type { margin-top: 1rem; }
+.draft-label { display: inline-block; background: var(--draft-bg); padding: 0.15rem 0.6rem; font-weight: 700; }
+
+.history { list-style: none; padding: 0; margin: 0; }
+.history li { border-left: 3px solid var(--line); padding: 0 0 1.25rem 1rem; }
+.history li:last-child { padding-bottom: 0; }
+.history p { margin: 0.25rem 0 0; }
+
+.status { display: inline-block; font-weight: 700; padding: 0.1rem 0.6rem; border-radius: 2px; white-space: nowrap; color: var(--ink); background: #dfe1e2; }
+.status--submitted { background: #d9e8f6; }
+.status--in_review { background: #aacdec; }
+.status--info_requested { background: #fee685; }
+.status--approved { background: #b8d293; }
+.status--denied { background: #f8dfe2; }
+
+.member { border: 1px solid var(--line); padding: 0 1.25rem 1.25rem; margin-top: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 2rem; }
+.actions .usa-button { margin: 0; width: auto; }
+
+dialog.dialog { border: 0; border-radius: 0.5rem; padding: 2rem; max-width: 30rem; }
+dialog.dialog::backdrop { background: rgb(0 0 0 / 70%); }
+dialog.dialog h2 { margin-top: 0; }
+
+.muted { color: #565c65; }
+.nowrap { white-space: nowrap; }
+.tabular { font-variant-numeric: tabular-nums; }
+.display-contents { display: contents; }

@@ -1,0 +1,65 @@
+# Run "npm run setup" (or see the README) first: every secret below comes from your private .env file.
+
+x-database: &database
+  POSTGRES_HOST: db
+  POSTGRES_PORT: 5432
+  POSTGRES_DB: ${POSTGRES_DB:-benefits}
+  APP_DB_USER: ${APP_DB_USER:-benefits_app}
+  APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Run npm run setup first}
+
+x-keys: &keys
+  FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?Run npm run setup first}
+  AUDIT_HMAC_KEY: ${AUDIT_HMAC_KEY:?Run npm run setup first}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Run npm run setup first}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # No "ports": the database is reachable only from the other containers.
+    healthcheck:
+      # -h makes this wait for the real server, not the temporary one used during first start.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Runs once: creates tables and demo data, then exits.
+  setup:
+    build: .
+    command: sh -c "node server/scripts/migrate.js && node server/scripts/seed.js"
+    environment:
+      <<: [*database, *keys]
+      POSTGRES_ADMIN_USER: ${POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_ADMIN_PASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Run npm run setup first}
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Never receives the database owner's password or the demo password.
+  app:
+    build: .
+    environment:
+      <<: [*database, *keys]
+      HOST: 0.0.0.0 # inside the container; "ports" below limits who can reach it
+      PORT: 3000
+      APP_ORIGINS: http://localhost:${PORT:-3000},http://127.0.0.1:${PORT:-3000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SESSION_IDLE_MINUTES: ${SESSION_IDLE_MINUTES:-15}
+      SESSION_MAX_HOURS: ${SESSION_MAX_HOURS:-8}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000" # this computer only
+    depends_on:
+      setup: { condition: service_completed_successfully }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  db-data:
